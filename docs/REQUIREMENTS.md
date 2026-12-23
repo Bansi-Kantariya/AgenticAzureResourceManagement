@@ -1,9 +1,9 @@
 # Agentic Azure Resource Management
 
-Version 0.1 — Initial exploration baseline, 2026-12-23
+Version 0.2 — Initial exploration baseline, 2026-12-23
 
 ## Objective and business case
-Build an enterprise-grade application that understands natural-language Azure VM requirements, recommends validated and cost-estimated configurations, provisions approved resources, configures software, and subsequently manages and monitors them. Learn Python and agentic AI through hands-on development; explore .NET later.
+Build an enterprise-grade application that understands natural-language Azure VM requirements, recommends validated and cost-estimated configurations, provisions approved resources, configures software, and subsequently manages and monitors them. Develop the complete application in Python first, stabilize it, then implement equivalent functionality in .NET in the same repository.
 
 Example: "Deploy a Windows VM with at least 8 GB RAM, Docker, RabbitMQ and InfluxDB, keeping costs low." Clarify missing requirements, discover feasible regions, sizes and images, validate Windows/Linux container compatibility, compare costs, and obtain approval before execution. Never silently change the requested OS.
 
@@ -116,3 +116,26 @@ Finalize worker framework, database/checkpoint implementation, LLM provider/mode
 
 ## Tutor-led learning agreement
 The learner writes implementation code. The tutor introduces concepts, libraries, documentation, architecture, class responsibilities, exercises, pseudocode, debugging guidance and code review. Supply implementation code only when explicitly requested for this project. Each phase follows understand, learn, explore, design, implement, review, test and reflect.
+
+
+## 15. Harness engineering
+Treat the agent harness as the controlled runtime surrounding the model: context assembly, typed tool registry, execution isolation, authorization, budget and policy guardrails, workflow state, memory, checkpoints, human approval, retries and recovery, verification, feedback, evaluation and observability. LangChain and LangGraph provide some capabilities; application-specific enforcement remains deterministic and independent of model instructions. Introduce harness components incrementally in phases 2–4, durable execution in phases 5–7, and comprehensive evaluation and hardening in phase 12. Test with mocked tools and sandbox Azure resources, including invalid inputs, prompt injection, denied approvals, interrupted operations and duplicate execution.
+
+## 16. Dual-language implementation and repository strategy
+Python is the reference implementation. Complete and stabilize it before implementing equivalent functionality in .NET. Both implementations live in this repository. Use idiomatic language-specific design rather than line-by-line translation. Maintain shared functional acceptance criteria and agent evaluation scenarios. Reuse the React frontend, contracts, schemas, policies, prompts, infrastructure and approved scripts where practical; keep language-specific dependencies, tests and migrations separate. Do not assume both implementations can safely write to the same database simultaneously; define migration ownership and compatibility before doing so.
+
+Proposed monorepo layout (create directories only as needed):
+- docs/REQUIREMENTS.md, docs/architecture/, docs/decisions/, docs/tutorials/
+- src/python/src/, src/python/tests/, src/python/pyproject.toml
+- src/dotnet/src/, src/dotnet/tests/
+- frontend/ (shared React/TypeScript UI)
+- shared/contracts/, shared/schemas/, shared/policies/, shared/prompts/
+- infrastructure/ (Bicep/ARM)
+- scripts/ (approved configuration automation)
+- evaluations/ (shared scenarios and acceptance criteria)
+- .github/workflows/ (language-specific CI/CD)
+- README.md and AGENTS.md
+
+.NET candidates to evaluate when the Python implementation is stable: ASP.NET Core, Microsoft.Extensions.AI, OpenAI SDK, Microsoft Agent Framework or Semantic Kernel, Azure SDK for .NET, EF Core, FluentValidation or built-in validation, Worker Service or durable workflow framework, xUnit and OpenTelemetry. These are provisional, not mandated dependencies.
+
+Sequence: Python phases 0–12; stabilization and acceptance testing; architecture and contract review; .NET implementation of equivalent capabilities; parity validation; comparative analysis of reliability, performance, maintainability and developer experience. The tutor-led learning agreement applies to both implementations.
